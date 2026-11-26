@@ -1,0 +1,84 @@
+(* Authoring source generated with Wolfram DocumentationTools; xPerm 2.0.1. *)
+Notebook[{Cell[CellGroupData[{Cell["$xpermLibrary", "ObjectName", CellID -> 1968039135], 
+     Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"$xpermLibrary"}]], 
+         "InlineFormula"], "  is the absolute path of the loaded xPerm LibraryLink library, or None \
+when no library is loaded."}], "Usage", CellID -> 1468336924], 
+     Cell["Load the package with Needs[\"xAct`xPerm`\"].", "Notes", CellID -> 346520179], 
+     Cell["Native canonicalization uses the C++ LibraryLink libraries shipped in \
+LibraryResources/$SystemID. No WSTP executable or external link is used.", "Notes", 
+      CellID -> 134318455], Cell["Original usage and mathematical definitions by Jose M. \
+Martin-Garcia; copyright 2003-2026, GPL-2.0-or-later. See the paclet attribution and license files \
+for LibraryLink contributors.", "Notes", CellID -> 1582538335]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"See Also", Cell[BoxData[TemplateBox[{"SeeAlso", 
+            Cell[BoxData[FrameBox[Cell["Insert links to any related reference (function) pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], "SeeAlsoSection", CellID -> 1750741535], 
+     Cell[TextData[{Cell[BoxData[ButtonBox["Perm", BaseStyle -> "Link", 
+           ButtonData -> "paclet:xPerm/ref/Perm"]], "InlineSeeAlsoFunction"], " ▪ ", 
+        Cell[BoxData[ButtonBox["TranslatePerm", BaseStyle -> "Link", ButtonData -> 
+            "paclet:xPerm/ref/TranslatePerm"]], "InlineSeeAlsoFunction"], " ▪ ", 
+        Cell[BoxData[ButtonBox["SchreierSims", BaseStyle -> "Link", ButtonData -> 
+            "paclet:xPerm/ref/SchreierSims"]], "InlineSeeAlsoFunction"], " ▪ ", 
+        Cell[BoxData[ButtonBox["CanonicalPerm", BaseStyle -> "Link", ButtonData -> 
+            "paclet:xPerm/ref/CanonicalPerm"]], "InlineSeeAlsoFunction"]}], "SeeAlso", 
+      CellID -> 857946664]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"Tech Notes", Cell[BoxData[TemplateBox[{"TechNotes", 
+            Cell[BoxData[FrameBox[Cell["Insert links to related tech notes.", "MoreInfoText"], 
+               BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], "TechNotesSection", CellID -> 1374442753], 
+     Cell[TextData[{ButtonBox["Permutation groups and index canonicalization", BaseStyle -> "Link", 
+         ButtonData -> "paclet:xPerm/tutorial/xPermTutorial"]}], "Tutorials", 
+      CellID -> 383517550]}, Open]], 
+  Cell[CellGroupData[{Cell["Related Guides", "MoreAboutSection", CellID -> 1427750265], 
+     Cell[TextData[{ButtonBox["xPerm", BaseStyle -> "Link", ButtonData -> 
+          "paclet:xPerm/guide/xPerm"]}], "MoreAbout", CellID -> 230937712]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"Related Links", Cell[BoxData[TemplateBox[{"RelatedLinks", 
+            Cell[BoxData[FrameBox[Cell["Insert links to any related page, including web pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], "RelatedLinksSection", CellID -> 657841368], 
+     Cell[TextData[{ButtonBox["xPerm project", BaseStyle -> "Hyperlink", 
+         ButtonData -> {URL["https://www.xact.es/xPerm/"], None}]}], "RelatedLinks", 
+      CellID -> 1846431837]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"Examples Initialization", 
+        Cell[BoxData[TemplateBox[{"ExamplesInitialization", 
+            Cell[BoxData[FrameBox[Cell[
+                "Input that is to be evaluated before any examples are run, e.g. Needs[…].", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], "ExamplesInitializationSection", 
+      CellID -> 747675298], Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xPerm`\"", "]"}]], 
+      "ExampleInitialization", CellID -> 1371588755]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[InterpretationBox[GridBox[{{StyleBox[RowBox[{"Basic", " ", "Examples"}], 
+            "PrimaryExamplesSection"], ButtonBox[RowBox[{RowBox[{"More", " ", "Examples"}], " ", 
+              "⊳"}], BaseStyle -> "ExtendedExamplesLink", ButtonData :> "ExtendedExamples"]}}], 
+        $Line = 0; ]], "PrimaryExamplesSection", CellID -> 675332679], 
+     Cell[BoxData[RowBox[{"LoadxPermLibrary", "[", "]"}]], "Input", CellID -> 830318748], 
+     Cell[BoxData["$xpermLibrary"], "Input", CellID -> 79880004]}, Open]], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection", CellID -> 299118307], 
+     Cell[TextData[{"New in: ", Cell["2.0", "HistoryData", CellTags -> "New"], " | Modified in: ", 
+        Cell["2.0.1", "HistoryData", CellTags -> "Modified"], " | Obsolete in: ", 
+        Cell[" ", "HistoryData", CellTags -> "Obsolete"]}], "History", CellID -> 1443879584], 
+     Cell[CellGroupData[{Cell[TextData[{"Categorization", 
+           Cell[BoxData[TemplateBox[{"Metadata", Cell[BoxData[FrameBox[Cell[
+                   "Metadata such as page URI, context, and type of documentation page.", 
+                   "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+              "MoreInfoOpenerButtonTemplate"]]]}], "CategorizationSection", CellID -> 1205718782], 
+        Cell["Symbol", "Categorization", CellLabel -> "Entity Type", CellID -> 1649282015], 
+        Cell["xPerm", "Categorization", CellLabel -> "Paclet Name", CellID -> 1940128742], 
+        Cell["xAct`xPerm`", "Categorization", CellLabel -> "Context", CellID -> 15359270], 
+        Cell["xPerm/ref/$xpermLibrary", "Categorization", CellLabel -> "URI", 
+         CellID -> 306679331]}, Closed]], 
+     Cell[CellGroupData[{Cell["Keywords", "KeywordsSection", CellID -> 338213483], 
+        Cell["$xpermLibrary; xPerm; permutation groups; tensor canonicalization", "Keywords", 
+         CellID -> 42675818]}, Closed]], 
+     Cell[CellGroupData[{Cell["Syntax Templates", "TemplatesSection", CellID -> 761746214], 
+        Cell[BoxData[""], "Template", CellLabel -> "Additional Function Template", 
+         CellID -> 197443703], Cell[BoxData[""], "Template", CellLabel -> "Arguments Pattern", 
+         CellID -> 107439974], Cell[BoxData[""], "Template", CellLabel -> "Local Variables", 
+         CellID -> 686554169], Cell[BoxData[""], "Template", CellLabel -> "Color Equal Signs", 
+         CellID -> 666353608]}, Closed]]}, Open]]}, TaggingRules -> <|"Paclet" -> "xPerm"|>, 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+   CharacterEncoding -> "UTF-8"], WindowSize -> {1000, 850}, CellContext -> "Global`"]

@@ -1,0 +1,200 @@
+Notebook[{Cell[CellGroupData[{Cell["$CanonicalizationMethod", "ObjectName", 
+      CellID -> 211000001], Cell[TextData[{Cell["   ", "ModInfo"], 
+        Cell[BoxData["$CanonicalizationMethod"], "InlineFormula"], "\nselects \
+the default canonicalization engine used by CanonicalPerm when its effective \
+Method option is Automatic."}], "Usage", CellID -> 211000002], 
+     Cell["The initial value is Automatic. Assign a new value after loading \
+xPerm; it is read at each CanonicalPerm call. Changing it does not require \
+reloading the package or restarting the kernel.", "Notes", 
+      CellID -> 211000003], Cell["Allowed values are Automatic, \
+\"ButlerPortugal\", \"Niehoff\", \"TensorReduce\" and \"WolframLanguage\". \
+The compatibility alias \"xPerm\" means \"ButlerPortugal\".", "Notes", 
+      CellID -> 211000004], Cell["With the ordinary Method -> Automatic \
+default, an omitted Method consults this variable. An explicit Method -> \
+Automatic also consults it. A named per-call Method overrides the variable. A \
+named method installed with SetOptions[CanonicalPerm, Method -> ...] also \
+takes precedence when Method is omitted; reset that option to Automatic to \
+use the variable again.", "Notes", CellID -> 211000005], 
+     Cell["Automatic preserves the original availability policy: MathLink -> \
+Automatic prefers the native Butler-Portugal implementation and falls back to \
+the interpreted Wolfram Language implementation when the library is \
+unavailable; MathLink -> True requires native execution; MathLink -> False \
+selects the interpreted implementation.", "Notes", CellID -> 211000006], 
+     Cell["A named value has the same requirements as the corresponding \
+explicit Method. ButlerPortugal and Niehoff require their LibraryLink library \
+and conflict with MathLink -> False. TensorReduce and WolframLanguage run in \
+the kernel and conflict with MathLink -> True. A missing required library or \
+incompatible request returns $Failed with a message instead of silently \
+changing the engine.", "Notes", CellID -> 211000007], 
+     Cell["TensorReduce uses the Wolfram kernel's symbolic tensor operation. \
+WolframLanguage uses the original interpreted xPerm permutation algorithms. \
+These are different implementations, with potentially different timings and \
+representatives.", "Notes", CellID -> 211000008], Cell["An unsupported value \
+produces CanonicalPerm::method and $Failed when the variable is consulted. A \
+named explicit Method is independent of an invalid global value.", "Notes", 
+      CellID -> 211000009], Cell["Block[{$CanonicalizationMethod = method}, \
+expr] temporarily selects a default while evaluating expr and restores the \
+previous value afterward. Set $CanonicalizationMethod = Automatic to restore \
+the original selection policy.", "Notes", CellID -> 211000010], 
+     Cell["This variable selects only CanonicalPerm's engine. It does not \
+change the transport or algorithms used by standalone group operations such \
+as SchreierSims and Orbit. It also governs xTensor calls that reach \
+CanonicalPerm with Method -> Automatic; an explicit engine forwarded by the \
+caller takes precedence.", "Notes", CellID -> 211000011], 
+     Cell["Different engines can select different equivalent canonical \
+representatives. Use one engine consistently when comparing canonical forms."\
+, "Notes", CellID -> 211000012], Cell["Original xPerm code and mathematical \
+definitions by Jose M. Martin-Garcia; copyright 2003-2026, GPL-2.0-or-later. \
+See the paclet attribution and license files for LibraryLink and TensorReduce \
+adapter contributors.", "Notes", CellID -> 211000013]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"See Also", Cell[BoxData[TemplateBox[
+           {"SeeAlso", Cell[BoxData[FrameBox[Cell[
+                "Insert links to any related reference (function) pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+             "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]]]}], 
+      "SeeAlsoSection", CellID -> 211000014], 
+     Cell[TextData[{Cell[BoxData[ButtonBox["CanonicalPerm", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:xPerm/ref/CanonicalPerm"]], "InlineSeeAlsoFunction"], 
+        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["Method", 
+           BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/Method"]], 
+         "InlineSeeAlsoFunction"], " \[FilledVerySmallSquare] ", 
+        Cell[BoxData[ButtonBox["MathLink", BaseStyle -> "Link", 
+           ButtonData -> "paclet:xPerm/ref/MathLink"]], 
+         "InlineSeeAlsoFunction"]}], "SeeAlso", CellID -> 211000015]}, 
+    Open]], Cell[CellGroupData[
+    {Cell[TextData[{"Tech Notes", Cell[BoxData[TemplateBox[
+           {"TechNotes", Cell[BoxData[FrameBox[Cell[
+                "Insert links to related tech notes.", "MoreInfoText"], 
+               BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], "TechNotesSection", 
+      CellID -> 211000016], 
+     Cell[TextData[{ButtonBox[
+         "Permutation groups and index canonicalization", 
+         BaseStyle -> "Link", ButtonData -> 
+          "paclet:xPerm/tutorial/xPermTutorial"]}], "Tutorials", 
+      CellID -> 211000017]}, Open]], 
+  Cell[CellGroupData[{Cell["Related Guides", "MoreAboutSection", 
+      CellID -> 211000018], 
+     Cell[TextData[{ButtonBox["xPerm", BaseStyle -> "Link", 
+         ButtonData -> "paclet:xPerm/guide/xPerm"]}], "MoreAbout", 
+      CellID -> 211000019]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"Related Links", 
+        Cell[BoxData[TemplateBox[{"RelatedLinks", 
+            Cell[BoxData[FrameBox[Cell[
+                "Insert links to any related page, including web pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+             "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]]]}], 
+      "RelatedLinksSection", CellID -> 211000020], 
+     Cell[TextData[{ButtonBox["xPerm project", BaseStyle -> "Hyperlink", 
+         ButtonData -> {URL["https://www.xact.es/xPerm/"], None}]}], 
+      "RelatedLinks", CellID -> 211000021]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"Examples Initialization", 
+        Cell[BoxData[TemplateBox[{"ExamplesInitialization", 
+            Cell[BoxData[FrameBox[Cell["Input that is to be evaluated before \
+any examples are run, e.g. Needs[\[Ellipsis]].", "MoreInfoText"], 
+               BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]]]}], 
+      "ExamplesInitializationSection", CellID -> 211000022], 
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xPerm`\"", "]"}]], 
+      "ExampleInitialization", CellID -> 211000023]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[InterpretationBox[GridBox[
+         {{StyleBox[RowBox[{"Basic", " ", "Examples"}], 
+            "PrimaryExamplesSection"], ButtonBox[RowBox[
+             {RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}], 
+            BaseStyle -> "ExtendedExamplesLink", ButtonData :> 
+             "ExtendedExamples"]}}], $Line = 0; ]], "PrimaryExamplesSection", 
+      CellID -> 211000024], Cell["Save the session settings and prepare one \
+signed permutation problem. Keep Method at Automatic so that the examples use \
+the global default.", "ExampleText", CellID -> 211000025], 
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"savedCanonicalizationMethod", " ", 
+             "=", " ", "$CanonicalizationMethod"}], ";"}], "\n", 
+         RowBox[{RowBox[{"savedCanonicalPermOptions", " ", "=", " ", 
+             RowBox[{"Options", "[", "CanonicalPerm", "]"}]}], ";"}], "\n", 
+         RowBox[{RowBox[{"SetOptions", "[", RowBox[{"CanonicalPerm", ",", 
+               " ", RowBox[{"Method", " ", "->", " ", "Automatic"}]}], "]"}], 
+           ";"}], "\n", RowBox[{RowBox[{"defaultExamplePermutation", " ", 
+             "=", " ", RowBox[{"Images", "[", RowBox[{"{", RowBox[{"2", ",", 
+                   " ", "1"}], "}"}], "]"}]}], ";"}], "\n", 
+         RowBox[{RowBox[{"defaultExampleGroup", " ", "=", " ", 
+             RowBox[{"GenSet", "[", RowBox[{"-", RowBox[{"xAct`xPerm`Cycles", 
+                   "[", RowBox[{"{", RowBox[{"1", ",", " ", "2"}], "}"}], 
+                   "]"}]}], "]"}]}], ";"}]}]], "Input", CellID -> 211000026], 
+     Cell["Select TensorReduce once for subsequent calls that omit Method.", 
+      "ExampleText", CellID -> 211000027], 
+     Cell[BoxData[RowBox[{"$CanonicalizationMethod", " ", "=", " ", 
+         "\"TensorReduce\""}]], "Input", CellID -> 211000028], 
+     Cell[BoxData[RowBox[{"CanonicalPerm", "[", 
+         RowBox[{"defaultExamplePermutation", ",", " ", "2", ",", " ", 
+           "defaultExampleGroup", ",", " ", RowBox[
+            {"{", RowBox[{"1", ",", " ", "2"}], "}"}], ",", " ", 
+           RowBox[{"{", "}"}]}], "]"}]], "Input", CellID -> 211000029], 
+     Cell["The result is -Images[{1,2}]. A named Method overrides the default \
+for this call; the global value remains unchanged.", "ExampleText", 
+      CellID -> 211000030], Cell[BoxData[RowBox[{"CanonicalPerm", "[", 
+         RowBox[{"defaultExamplePermutation", ",", " ", "2", ",", " ", 
+           "defaultExampleGroup", ",", " ", RowBox[
+            {"{", RowBox[{"1", ",", " ", "2"}], "}"}], ",", " ", 
+           RowBox[{"{", "}"}], ",", " ", RowBox[{"Method", " ", "->", " ", 
+             "\"WolframLanguage\""}]}], "]"}]], "Input", 
+      CellID -> 211000031], Cell["A temporary default applies to all \
+otherwise automatic calls inside Block.", "ExampleText", 
+      CellID -> 211000032], 
+     Cell[BoxData[RowBox[{"Block", "[", RowBox[
+          {RowBox[{"{", RowBox[{"$CanonicalizationMethod", " ", "=", " ", 
+               "\"WolframLanguage\""}], "}"}], ",", "\n", " ", 
+           RowBox[{"CanonicalPerm", "[", RowBox[{"defaultExamplePermutation", 
+               ",", " ", "2", ",", " ", "defaultExampleGroup", ",", " ", 
+               RowBox[{"{", RowBox[{"1", ",", " ", "2"}], "}"}], ",", " ", 
+               RowBox[{"{", "}"}]}], "]"}]}], "]"}]], "Input", 
+      CellID -> 211000033], 
+     Cell["The outer session still uses TensorReduce.", "ExampleText", 
+      CellID -> 211000034], Cell[BoxData["$CanonicalizationMethod"], "Input", 
+      CellID -> 211000035], 
+     Cell["Restore the original automatic selection policy.", "ExampleText", 
+      CellID -> 211000036], Cell[BoxData[RowBox[{"$CanonicalizationMethod", 
+         " ", "=", " ", "Automatic"}]], "Input", CellID -> 211000037], 
+     Cell["Finally restore the settings saved before these examples, \
+including any personal choice that was already active.", "ExampleText", 
+      CellID -> 211000038], 
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"$CanonicalizationMethod", " ", 
+             "=", " ", "savedCanonicalizationMethod"}], ";"}], "\n", 
+         RowBox[{RowBox[{"SetOptions", "[", RowBox[{"CanonicalPerm", ",", 
+               " ", "savedCanonicalPermOptions"}], "]"}], ";"}]}]], "Input", 
+      CellID -> 211000039]}, Open]], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection", 
+      CellID -> 211000040], Cell[TextData[{"New in: ", 
+        Cell["2.0.4", "HistoryData", CellTags -> "New"], " | Modified in: ", 
+        Cell[" ", "HistoryData", CellTags -> "Modified"], " | Obsolete in: ", 
+        Cell[" ", "HistoryData", CellTags -> "Obsolete"]}], "History", 
+      CellID -> 211000041], Cell[CellGroupData[
+       {Cell[TextData[{"Categorization", Cell[BoxData[TemplateBox[
+              {"Metadata", Cell[BoxData[FrameBox[Cell["Metadata such as page \
+URI, context, and type of documentation page.", "MoreInfoText"], BaseStyle -> 
+                   "IFrameBox"]], "MoreInfoTextOuter"]}, 
+              "MoreInfoOpenerButtonTemplate"]]]}], "CategorizationSection", 
+         CellID -> 211000042], Cell["Symbol", "Categorization", 
+         CellLabel -> "Entity Type", CellID -> 211000043], 
+        Cell["xPerm", "Categorization", CellLabel -> "Paclet Name", 
+         CellID -> 211000044], Cell["xAct`xPerm`", "Categorization", 
+         CellLabel -> "Context", CellID -> 211000045], 
+        Cell["xPerm/ref/$CanonicalizationMethod", "Categorization", 
+         CellLabel -> "URI", CellID -> 211000046]}, Closed]], 
+     Cell[CellGroupData[{Cell["Keywords", "KeywordsSection", 
+         CellID -> 211000047], Cell["$CanonicalizationMethod; default engine; \
+session default; CanonicalPerm; ButlerPortugal; Niehoff; TensorReduce; \
+WolframLanguage", "Keywords", CellID -> 211000048]}, Closed]], 
+     Cell[CellGroupData[{Cell["Syntax Templates", "TemplatesSection", 
+         CellID -> 211000049], Cell[BoxData[""], "Template", 
+         CellLabel -> "Additional Function Template", CellID -> 211000050], 
+        Cell[BoxData[""], "Template", CellLabel -> "Arguments Pattern", 
+         CellID -> 211000051], Cell[BoxData[""], "Template", 
+         CellLabel -> "Local Variables", CellID -> 211000052], 
+        Cell[BoxData[""], "Template", CellLabel -> "Color Equal Signs", 
+         CellID -> 211000053]}, Closed]]}, Open]]}, 
+ TaggingRules -> <|"Paclet" -> "xPerm"|>, StyleDefinitions -> 
+  FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+   CharacterEncoding -> "UTF-8"], WindowSize -> {1000, 850}, 
+ CellContext -> "Global`"]

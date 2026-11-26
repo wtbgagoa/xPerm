@@ -1,0 +1,346 @@
+(* Wolfram DocumentationTools authoring source; xPerm 2.0.3. *)
+Notebook[{Cell[CellGroupData[{Cell["xPerm", "GuideTitle", CellID -> 909177336], 
+     Cell["Computational permutation groups and signed tensor index canonicalization using the C++ \
+Butler-Portugal and Niehoff LibraryLink canonicalizers, the Wolfram kernel's TensorReduce, or the original \
+interpreted xPerm algorithms. Original xPerm by Jose M. Martin-Garcia.", "GuideAbstract", 
+      CellID -> 1144551284]}, Open]], 
+  Cell[CellGroupData[{Cell["", "GuideFunctionsSection", CellID -> 1086510510], 
+     Cell[CellGroupData[{Cell["Permutation representations", "GuideFunctionsSubsection", 
+         CellID -> 1723828951], Cell[TextData[{Cell[BoxData[ButtonBox["Perm", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Perm"]], "InlineGuideFunction"], " — ", 
+           "Perm is the head for permutation lists of the form Perm[{n1, ..., nk}]."}], "GuideText", 
+         CellID -> 1831529763], Cell[TextData[{Cell[BoxData[ButtonBox["Images", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Images"]], "InlineGuideFunction"], " — ", 
+           "Images is the head for permutations expressed as a list of images."}], "GuideText", 
+         CellID -> 1184202710], Cell[TextData[{Cell[BoxData[ButtonBox["Cycles", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Cycles"]], "InlineGuideFunction"], " — ", 
+           "Cycles is the head for permutations expressed in disjoint cyclic notation."}], "GuideText", 
+         CellID -> 455188067], Cell[TextData[{Cell[BoxData[ButtonBox["Rules", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Rules"]], "InlineGuideFunction"], " — ", 
+           "Rules is the head for permutations expressed in rule notation."}], "GuideText", 
+         CellID -> 1247575012], Cell[TextData[{Cell[BoxData[ButtonBox["ID", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/ID"]], "InlineGuideFunction"], " — ", 
+           "ID represents the identity in all notations."}], "GuideText", CellID -> 378200028], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermQ", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermQ"]], "InlineGuideFunction"], " — ", "PermQ[ Perm[{n1, ..., nk}] ] \
+yields True if the list {n1, ..., nk} of length k is a rearrangement of the numbers {1, ..., k}."}], 
+         "GuideText", CellID -> 529731818], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["NotationOfPerm", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/NotationOfPerm"]], "InlineGuideFunction"], " — ", 
+           "NotationOfPerm[perm] gives the notation of permutation perm."}], "GuideText", 
+         CellID -> 1384606074], Cell[TextData[{Cell[BoxData[ButtonBox["TranslatePerm", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/TranslatePerm"]], "InlineGuideFunction"], " — ", "TranslatePe\
+rm[perm, notation] translates permutation perm, in any format, to the given notation, which must be one of \
+Perm, {Perm, length}, Cycles, Rules, Images or {Images, length}."}], "GuideText", CellID -> 1860388213], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["RandomPerm", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/RandomPerm"]], "InlineGuideFunction"], " — ", 
+           "RandomPerm[deg] gives a random permutation in Perm notation."}], "GuideText", 
+         CellID -> 501610135]}, Open]], 
+     Cell[CellGroupData[{Cell["Permutation operations", "GuideFunctionsSubsection", CellID -> 235508411], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermLength", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermLength"]], "InlineGuideFunction"], " — ", 
+           "PermLength[perm] gives the so-called length of permutation perm."}], "GuideText", 
+         CellID -> 1564102578], Cell[TextData[{Cell[BoxData[ButtonBox["PermDeg", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermDeg"]], "InlineGuideFunction"], " — ", 
+           "PermDeg[perm] gives the degree of permutation perm, defined as the largest point moved."}], 
+         "GuideText", CellID -> 922189860], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermProduct", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermProduct"]], "InlineGuideFunction"], " — ", "PermProduct[perm1, perm2] \
+gives the composition of permutations perm1 and perm2, applied from left to right, that is, the result is \
+equivalent to the application of perm2 after perm1 on a list of points."}], "GuideText", 
+         CellID -> 447018604], Cell[TextData[{Cell[BoxData[ButtonBox["InversePerm", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/InversePerm"]], "InlineGuideFunction"], " — ", 
+           "InversePerm[perm] gives the inverse permutation of perm."}], "GuideText", CellID -> 1561595990], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermPower", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermPower"]], "InlineGuideFunction"], " — ", 
+           "PermPower[perm, n] for positive n gives the composition of n copies of perm."}], "GuideText", 
+         CellID -> 1487795801], Cell[TextData[{Cell[BoxData[ButtonBox["OnPoints", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/OnPoints"]], "InlineGuideFunction"], " — ", 
+           "OnPoints[p, perm] yields the image of point p under permutation perm."}], "GuideText", 
+         CellID -> 728109089], Cell[TextData[{Cell[BoxData[ButtonBox["PermSignature", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermSignature"]], "InlineGuideFunction"], " — ", "PermSignatu\
+re[perm] gives the signature of perm: +1 if perm can be written as an even number of transpositions, -1 if \
+perm can be written as an odd number of transpositions."}], "GuideText", CellID -> 1142694288], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermutationFromTo", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermutationFromTo"]], "InlineGuideFunction"], " — ", "Permuta\
+tionFromTo[list1, list2] gives the permutation (in Images notation) that converts list1 into list2."}], 
+         "GuideText", CellID -> 1190003958], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermuteList", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermuteList"]], "InlineGuideFunction"], " — ", 
+           "PermuteList[list, perm] permutes the points of list according to the permutation perm."}], 
+         "GuideText", CellID -> 1941711066]}, Open]], 
+     Cell[CellGroupData[{Cell["Ordering", "GuideFunctionsSubsection", CellID -> 1895434913], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["SortB", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/SortB"]], "InlineGuideFunction"], " — ", "SortB[{e1, e2, ...}, B] sorts \
+the elements ei according to the canonical order defined by list B."}], "GuideText", CellID -> 638884007], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["MinB", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/MinB"]], "InlineGuideFunction"], " — ", 
+           "MinB[list, B] gives the mininum element of list with respect to base B."}], "GuideText", 
+         CellID -> 1933726706], Cell[TextData[{Cell[BoxData[ButtonBox["PermOrderedQ", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermOrderedQ"]], "InlineGuideFunction"], " — ", 
+           "PermOrderedQ[h[perm1, perm2]] gives True if perm1 maps integers to smaller points than perm2."}], 
+         "GuideText", CellID -> 291456008], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermSort", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermSort"]], "InlineGuideFunction"], " — ", 
+           "PermSort[{perm1, perm2, ...}] sorts permutations permi according to PermOrderedQ."}], 
+         "GuideText", CellID -> 606423301], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermEqual", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermEqual"]], "InlineGuideFunction"], " — ", "PermEqual[perm1, perm2] \
+gives True if both permutations map all points to the same images, and False otherwise."}], "GuideText", 
+         CellID -> 38410683], Cell[TextData[{Cell[BoxData[ButtonBox["PermLess", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermLess"]], "InlineGuideFunction"], " — ", "PermLess[perm1, \
+perm2] gives True if perm1 maps sorted integers to smaller points than perm2, and False otherwise."}], 
+         "GuideText", CellID -> 1514392708], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermGreater", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermGreater"]], "InlineGuideFunction"], " — ", "PermGreater[perm1, perm2] \
+gives True if perm1 maps sorted integers to larger points than perm2, and False otherwise."}], "GuideText", 
+         CellID -> 1806376165], Cell[TextData[{Cell[BoxData[ButtonBox["PermLessEqual", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermLessEqual"]], "InlineGuideFunction"], " — ", "PermLessEqu\
+al[perm1, perm2] gives True if perm1 maps sorted integers to smaller or equal points than perm2, and False \
+otherwise."}], "GuideText", CellID -> 198612511], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermGreaterEqual", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermGreaterEqual"]], "InlineGuideFunction"], " — ", "PermGrea\
+terEqual[perm1, perm2] gives True if perm1 maps sorted integers to larger of equal points than perm2, and \
+False otherwise."}], "GuideText", CellID -> 341351148]}, Open]], 
+     Cell[CellGroupData[{Cell["Groups and stabilizers", "GuideFunctionsSubsection", CellID -> 110944570], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["GenSet", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/GenSet"]], "InlineGuideFunction"], " — ", 
+           "GenSet is the head for a generating set."}], "GuideText", CellID -> 1833098296], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Group", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Group"]], "InlineGuideFunction"], " — ", 
+           "Group is the head for a group of permutations."}], "GuideText", CellID -> 1487418405], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Coset", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Coset"]], "InlineGuideFunction"], " — ", 
+           "Coset is the head for a coset of permutations."}], "GuideText", CellID -> 371924108], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["StrongGenSet", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/StrongGenSet"]], "InlineGuideFunction"], " — ", 
+           "StrongGenSet is the head for a strong generating set."}], "GuideText", CellID -> 896989361], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Dimino", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Dimino"]], "InlineGuideFunction"], " — ", "Dimino[GenSet[perm1, ...]] \
+gives the group generated by permutations permi, using Dimino's algorithm."}], "GuideText", 
+         CellID -> 1854687066], Cell[TextData[{Cell[BoxData[ButtonBox["StablePoints", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/StablePoints"]], "InlineGuideFunction"], " — ", 
+           "StablePoints[perm, n] gives the points in {1, ..., n} that are fixed by permutation perm."}], 
+         "GuideText", CellID -> 1820175923], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["NonStablePoints", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/NonStablePoints"]], "InlineGuideFunction"], " — ", "NonStable\
+Points[list, GS] enlarges list until none of the permutations in GS fixes all points in list."}], 
+         "GuideText", CellID -> 1502537587], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Stabilizer", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Stabilizer"]], "InlineGuideFunction"], " — ", 
+           "Stabilizer[{p1, ...}, GS] gives the subset of permutations in GS that fix all points pi."}], 
+         "GuideText", CellID -> 1178759046], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["SetStabilizer", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/SetStabilizer"]], "InlineGuideFunction"], " — ", "SetStabiliz\
+er[{p1, ...}, GS] gives the subset of permutations in GS that keep the points pi inside the list."}], 
+         "GuideText", CellID -> 1815215155], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["StabilizerChain", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/StabilizerChain"]], "InlineGuideFunction"], " — ", "Stabilize\
+rChain[SGS] gives a list of strong generating sets corresponding to the chain of stabilizers of the group \
+generated by SGS."}], "GuideText", CellID -> 1752453088], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["OrderOfGroup", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/OrderOfGroup"]], "InlineGuideFunction"], " — ", 
+           "OrderOfGroup[SGS] gives the order of the group generated by SGS."}], "GuideText", 
+         CellID -> 1109829081], Cell[TextData[{Cell[BoxData[ButtonBox["PermMemberQ", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PermMemberQ"]], "InlineGuideFunction"], " — ", "PermMemberQ[p\
+erm, SGS] gives True if permutation perm belongs to the group generated by SGS, and False otherwise."}], 
+         "GuideText", CellID -> 1220108886], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["PermWord", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/PermWord"]], "InlineGuideFunction"], " — ", "PermWord[perm, SGS] decompose \
+the permutation perm as {pk, ..., p0} where each of the permutations pi belong to the stabilizer subgroup of \
+the first i points of the base of SGS."}], "GuideText", CellID -> 796335086], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Search", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Search"]], "InlineGuideFunction"], " — ", "Search[SGS, P, s, SGSK] returns \
+the s-th stabilizer in the stabilizer-chain of the subgroup K of permutations obeying the property P in the \
+group G (described by the strong generating set SGS)."}], "GuideText", CellID -> 762537336]}, Open]], 
+     Cell[CellGroupData[{Cell["Schreier-Sims and bases", "GuideFunctionsSubsection", CellID -> 912835828], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Orbit", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Orbit"]], "InlineGuideFunction"], " — ", 
+           "Orbit[p, GS] gives the orbit of point p under the group generated by GS."}], "GuideText", 
+         CellID -> 812020685], Cell[TextData[{Cell[BoxData[ButtonBox["Orbits", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Orbits"]], "InlineGuideFunction"], " — ", "Orbits[GS, len] \
+gives a list with all orbits of the group generated by permutations in GS, a partition of Range[len]."}], 
+         "GuideText", CellID -> 1243548568], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Schreier", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Schreier"]], "InlineGuideFunction"], " — ", 
+           "Schreier is the head for a Schreier vector."}], "GuideText", CellID -> 931231347], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["SchreierOrbit", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/SchreierOrbit"]], "InlineGuideFunction"], " — ", "SchreierOrb\
+it[p, GS, len] gives the orbit of point p under the group generated by GS, and its Schreier vector (of lenght \
+len)."}], "GuideText", CellID -> 1419923653], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["SchreierOrbits", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/SchreierOrbits"]], "InlineGuideFunction"], " — ", "SchreierOr\
+bits[GS, len] gives a compound Schreier vector (length len) of the orbits of the group generated by GS."}], 
+         "GuideText", CellID -> 802668569], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["TraceSchreier", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/TraceSchreier"]], "InlineGuideFunction"], " — ", "TraceSchrei\
+er[p, Schreier[orbits, nu, w]] finds a permutation such that the image of the first point of the orbit of p \
+is p."}], "GuideText", CellID -> 1500442328], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["SchreierSims", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/SchreierSims"]], "InlineGuideFunction"], " — ", "SchreierSims\
+[initbase, GS, deg] generates a strong generating set for the group generated by GS (permutations of degree \
+deg), using list initbase as the first points for the base."}], "GuideText", CellID -> 1021347941], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["BaseChange", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/BaseChange"]], "InlineGuideFunction"], " — ", "BaseChange[SGS, newbase] \
+gives a new strong generating set for the group described by SGS, having newbase as the first elements of its \
+base."}], "GuideText", CellID -> 113487433], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["FromBaseImage", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/FromBaseImage"]], "InlineGuideFunction"], " — ", "FromBaseIma\
+ge[list, SGS] gives the permutation in the group described by SGS such that the images of the points in the \
+base are the points in list (assumed to have the length of the base of the SGS)."}], "GuideText", 
+         CellID -> 1603423909], Cell[TextData[{Cell[BoxData[ButtonBox["AllBaseImages", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/AllBaseImages"]], "InlineGuideFunction"], " — ", "AllBaseImag\
+es[SGS] gives a complete list of rules baseimages -> perm, where baseimages is a list of images of the base \
+of SGS and perm is its corresponding permutation, as would be given by FromBaseImage[baseimages, SGS]."}], 
+         "GuideText", CellID -> 1120602371], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["DeleteRedundantGenerators", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/DeleteRedundantGenerators"]], "InlineGuideFunction"], " — ", 
+           "DeleteRedundantGenerators[SGS] returns an equivalent strong generating set removing redundant \
+generators from the generating set."}], "GuideText", CellID -> 691826949], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["UseRules", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/UseRules"]], "InlineGuideFunction"], " — ", "UseRules is an option for \
+SchreierSims giving a set of rules replacing the permutations by strings."}], "GuideText", 
+         CellID -> 818420890]}, Open]], 
+     Cell[CellGroupData[{Cell["Index canonicalization", "GuideFunctionsSubsection", CellID -> 263590304], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["CanonicalPerm", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/CanonicalPerm"]], "InlineGuideFunction"], " — ", "CanonicalPe\
+rm[perm, n, GS, {f1, f2, ...}, dummysets] gives a canonical representative of the double coset S.perm.D, \
+where S is generated by GS and D is the group of symmetries of the dummysets of dummies."}], "GuideText", 
+         CellID -> 1413305920], Cell[TextData[{Cell[BoxData[ButtonBox["RightCosetRepresentative", 
+              BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/RightCosetRepresentative"]], 
+            "InlineGuideFunction"], " — ", "RightCosetRepresentative[perm, n, SGS] for an unsigned \
+permutation perm of degree n and a SGS for group S gives a canonical representative of the right coset S.perm \
+of perm with respect to subgroup S of the symmetric group Sn."}], "GuideText", CellID -> 256344293], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["DoubleCosetRepresentative", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/DoubleCosetRepresentative"]], "InlineGuideFunction"], " — ", 
+           "DoubleCosetRepresentative[perm, n, SGS, dummysets] returns a canonical representative of the \
+double coset S.perm.D, where S is generated by the strong generating set SGS and D is the group of symmetries \
+of the dummysets."}], "GuideText", CellID -> 1856799661], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["DummySet", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/DummySet"]], "InlineGuideFunction"], " — ", "DummySet is the head of \
+expressions DummySet[manifold, {{d1u, d1d}, {d2u, d2d}, ...}, metricsym] denoting a set of pairs of (names \
+of) dummies {diu, did} on manifold, whose metric has symmetry metricsym (an integer with value 1 if the \
+metric is symmetric, -1 if the metric is antisymmetric, or 0 if there is no metric)."}], "GuideText", 
+         CellID -> 1732054701], Cell[TextData[{Cell[BoxData[ButtonBox["RepeatedSet", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/RepeatedSet"]], "InlineGuideFunction"], " — ", "RepeatedSet[{\
+i1, i2, ...}] represents a list of names of repeated indices in the canonical configuration."}], "GuideText", 
+         CellID -> 1068259063], Cell[TextData[{Cell[BoxData[ButtonBox["SGSOfDummySet", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/SGSOfDummySet"]], "InlineGuideFunction"], " — ", "SGSOfDummyS\
+et[ DummySet[...] ] gives a Strong Generating Set for the group of permutations associated to the given \
+DummySet."}], "GuideText", CellID -> 1811639793], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["JoinSGS", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/JoinSGS"]], "InlineGuideFunction"], " — ", "JoinSGS[StrongGenSet[base1, \
+GS1], StrongGenSet[base2, GS2]] gives a strong generating set having base Join[base1, base2] (with base1 and \
+base2 assumed to be disjoint) and generating set Union[GS1, GS2] (with GS1 and GS2 assumed to move disjoint \
+sets of points)."}], "GuideText", CellID -> 1502198806], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["OrderedBase", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/OrderedBase"]], "InlineGuideFunction"], " — ", "OrderedBase is an option \
+for CanonicalPerm specifying that the base must be filled with the missing integers, in normal order."}], 
+         "GuideText", CellID -> 1580579495], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["BaseChangeCheck", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/BaseChangeCheck"]], "InlineGuideFunction"], " — ", "BaseChang\
+eCheck is a Boolean option for RightCosetRepresentative that forces checking the need of a change of base to \
+stabilize the group of symmetry slots."}], "GuideText", CellID -> 451214449], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["TimeVerbose", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/TimeVerbose"]], "InlineGuideFunction"], " — ", 
+           "TimeVerbose is an option for CanonicalPerm."}], "GuideText", CellID -> 1106832511], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["xPermVerbose", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/xPermVerbose"]], "InlineGuideFunction"], " — ", "xPermVerbose \
+is an option for SchreierSims, RightCosetRepresentative, DoubleCosetRepresentative and CanonicalPerm."}], 
+         "GuideText", CellID -> 82910687], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["$CanonicalizationMethod", BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/$CanonicalizationMethod"]], "InlineGuideFunction"], " — Default canonicalization engine when Method is Automatic."}], "GuideText", CellID -> 211000002], Cell[TextData[{Cell[BoxData[ButtonBox["Method", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Method"]], "InlineGuideFunction"], " — ", "Method selects ButlerPortugal, \
+Niehoff, TensorReduce, or the original interpreted WolframLanguage implementation. TensorReduce runs in the \
+Wolfram kernel without a native fallback. Use one method consistently when comparing canonical forms."}], 
+         "GuideText", CellID -> 407168696]}, Open]], 
+     Cell[CellGroupData[{Cell["Symmetries and transversals", "GuideFunctionsSubsection", 
+         CellID -> 505510202], Cell[TextData[{Cell[BoxData[ButtonBox["Symmetric", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Symmetric"]], "InlineGuideFunction"], " — ", "Symmetric[{p1, \
+p2, ...}] represents the symmetry of a tensor that is symmetric in the slots pi."}], "GuideText", 
+         CellID -> 1221284401], Cell[TextData[{Cell[BoxData[ButtonBox["Antisymmetric", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/Antisymmetric"]], "InlineGuideFunction"], " — ", "Antisymmetr\
+ic[{p1, p2, ...}] represents the symmetry of a tensor that is antisymmetric in the slots pi."}], "GuideText", 
+         CellID -> 767336920], Cell[TextData[{Cell[BoxData[ButtonBox["PairSymmetric", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/PairSymmetric"]], "InlineGuideFunction"], " — ", "PairSymmetr\
+ic[{{p1a, p1b}, {p2a, p2b}, ...}, sym1, sym2, notation] returns a Strong Generating Set for the symmetric (if \
+sym1=1) or antisymmetric (if sym1=-1) group of permutations of the pairs {pia, pib}."}], "GuideText", 
+         CellID -> 1329372505], Cell[TextData[{Cell[BoxData[ButtonBox["RiemannSymmetric", 
+              BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/RiemannSymmetric"]], 
+            "InlineGuideFunction"], " — ", "RiemannSymmetric[{p1, p2, p3, p4}, notation] gives a strong \
+generating set implementing the symmetries of the Riemann tensor R_{p1,p2,p3,p4}, using the indicated \
+notation for signed permutations (Cycles by default)."}], "GuideText", CellID -> 749330680], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["RiemannSymmetry", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/RiemannSymmetry"]], "InlineGuideFunction"], " — ", 
+           "RiemannSymmetry = RiemannSymmetric."}], "GuideText", CellID -> 1655946911], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["RightTransversal", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/RightTransversal"]], "InlineGuideFunction"], " — ", "RightTra\
+nsversal[SGS, deg] returns a sorted list of permutations containing the canonical representative of each \
+right coset of SGS in the symmetric group of degree deg."}], "GuideText", CellID -> 1417073430], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["LeftTransversal", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/LeftTransversal"]], "InlineGuideFunction"], " — ", "LeftTrans\
+versal[SGS, deg] returns a sorted list of permutations containing the canonical representative of each left \
+coset of SGS in the symmetric group of degree deg."}], "GuideText", CellID -> 238265292], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["DoubleTransversal", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/DoubleTransversal"]], "InlineGuideFunction"], " — ", "DoubleT\
+ransversal[SGS, dummysets] returns a sorted list of permutations containing the canonical representative of \
+each double coset of SGS and the D-group of the dummysets in the symmetric group of degree deg."}], 
+         "GuideText", CellID -> 929138900]}, Open]], 
+     Cell[CellGroupData[{Cell["LibraryLink and package information", "GuideFunctionsSubsection", 
+         CellID -> 1177060478], Cell[TextData[{Cell[BoxData[ButtonBox["LoadxPermLibrary", 
+              BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/LoadxPermLibrary"]], 
+            "InlineGuideFunction"], " — ", "LoadxPermLibrary[] loads the LibraryLink functions bundled with \
+the paclet for $SystemID and returns True on success or $Failed on failure."}], "GuideText", 
+         CellID -> 1368204645], Cell[TextData[{Cell[BoxData[ButtonBox["UnloadxPermLibrary", 
+              BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/UnloadxPermLibrary"]], 
+            "InlineGuideFunction"], " — ", 
+           "UnloadxPermLibrary[] unloads the native functions and returns True."}], "GuideText", 
+         CellID -> 1774951842], Cell[TextData[{Cell[BoxData[ButtonBox["xPermLibraryLoadedQ", 
+              BaseStyle -> "Link", ButtonData -> "paclet:xPerm/ref/xPermLibraryLoadedQ"]], 
+            "InlineGuideFunction"], " — ", "xPermLibraryLoadedQ[] returns True when all required xPerm \
+LibraryLink functions are loaded, and False otherwise."}], "GuideText", CellID -> 1109830975], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["$xpermLibrary", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/$xpermLibrary"]], "InlineGuideFunction"], " — ", "$xpermLibra\
+ry is the absolute path of the loaded xPerm LibraryLink library, or None when no library is loaded."}], 
+         "GuideText", CellID -> 927738950], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["MathLink", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/MathLink"]], "InlineGuideFunction"], " — ", "MathLink is the legacy name \
+of the LibraryLink transport option for CanonicalPerm, SchreierSims, Orbit and SetStabilizer."}], 
+         "GuideText", CellID -> 1385674485], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["$xpermQ", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/$xpermQ"]], "InlineGuideFunction"], " — ", 
+           "$xpermQ is True when the C++ LibraryLink functions have been loaded, and False otherwise."}], 
+         "GuideText", CellID -> 143255030], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["$xpermExecutable", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/$xpermExecutable"]], "InlineGuideFunction"], " — ", 
+           "$xpermExecutable is a deprecated compatibility symbol whose value is None."}], "GuideText", 
+         CellID -> 1382303934], Cell[TextData[{Cell[BoxData[ButtonBox["$xpermLink", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/$xpermLink"]], "InlineGuideFunction"], " — ", 
+           "$xpermLink is a deprecated compatibility symbol whose value is None."}], "GuideText", 
+         CellID -> 859940473], Cell[TextData[{Cell[BoxData[ButtonBox["$Version", BaseStyle -> "Link", 
+              ButtonData -> "paclet:xPerm/ref/$Version"]], "InlineGuideFunction"], " — ", 
+           "$Version gives the xPerm package version and release date as {version, {year, month, day}}."}], 
+         "GuideText", CellID -> 259049961], 
+        Cell[TextData[{Cell[BoxData[ButtonBox["Disclaimer", BaseStyle -> "Link", ButtonData -> 
+               "paclet:xPerm/ref/Disclaimer"]], "InlineGuideFunction"], " — ", "Disclaimer[] prints the \
+warranty disclaimer of the GNU General Public License under which xPerm is distributed."}], "GuideText", 
+         CellID -> 74627385]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell["Tech Notes", "GuideTutorialsSection", CellID -> 1858519396], 
+     Cell[TextData[{ButtonBox["Permutation groups and index canonicalization", BaseStyle -> "Link", 
+         ButtonData -> "paclet:xPerm/tutorial/xPermTutorial"]}], "GuideTutorial", CellID -> 856588705]}, 
+    Open]], Cell["Related Links", "GuideRelatedLinksSection", CellID -> 1891318539], 
+  Cell[TextData[{ButtonBox["Original xPerm project and scientific reference", BaseStyle -> "Hyperlink", 
+      ButtonData -> {URL["https://www.xact.es/xPerm/"], None}]}], "GuideRelatedLinks", CellID -> 1220932631], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection", CellID -> 142466302], 
+     Cell[TextData[{"New in: ", Cell["2.0", "HistoryData", CellTags -> "New"], " | Modified in: ", 
+        Cell["2.0.3", "HistoryData", CellTags -> "Modified"], " | Obsolete in: ", 
+        Cell[" ", "HistoryData", CellTags -> "Obsolete"]}], "History", CellID -> 542529991], 
+     Cell[CellGroupData[{Cell["Categorization", "CategorizationSection", CellID -> 47465620], 
+        Cell["Guide", "Categorization", CellLabel -> "Entity Type", CellID -> 1162326171], 
+        Cell["xPerm", "Categorization", CellLabel -> "Paclet Name", CellID -> 559012990], 
+        Cell["xAct`xPerm`", "Categorization", CellLabel -> "Context", CellID -> 566415285], 
+        Cell["xPerm/guide/xPerm", "Categorization", CellLabel -> "URI", CellID -> 667488218]}, Closed]], 
+     Cell[CellGroupData[{Cell["Keywords", "KeywordsSection", CellID -> 1823660516], 
+        Cell["xPerm; xPerm; permutation groups; tensor canonicalization", "Keywords", CellID -> 200697730]}, 
+       Closed]]}, Open]]}, TaggingRules -> <|"Paclet" -> "xPerm"|>, 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", CharacterEncoding -> "UTF-8"], 
+ WindowSize -> {1000, 850}, CellContext -> "Global`"]
