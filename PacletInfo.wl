@@ -4,7 +4,7 @@ PacletObject[<|
     "WolframVersion" -> "13.0+",
     "Creator" -> "Jose M. Martin-Garcia; LibraryLink and C++ work by Thomas Bäckdahl and Alfonso García-Parrado",
     "Description" -> "Permutation groups and tensor index canonicalization, with Butler-Portugal and Niehoff LibraryLink backends and a TensorReduce adapter.",
-    "URL" -> "https://github.com/wtbgagoa/xpermLibraryLink",
+    "URL" -> "https://github.com/wtbgagoa/xPerm",
     "License" -> "GPL-3.0",
     "Extensions" -> {
         {"Kernel", "Root" -> "Kernel", "Context" -> {{"xAct`xPerm`", "init.m"}}},
