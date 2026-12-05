@@ -91,63 +91,6 @@ pages and build instructions describe the upstream project; use this README
 for this paclet's build commands and Wolfram interface. Paclet documentation
 continues to use `PacletBuild`.
 
-## Develop in VS Code
-
-Open `xPerm.code-workspace` (or open this project directory), accept the
-recommended extensions, and choose the **dev** configure preset when CMake
-Tools prompts. The workspace uses **clangd** for C++ completion, diagnostics
-and formatting. Microsoft C/C++ is recommended for its GDB debugger;
-its competing IntelliSense, completion and diagnostic features are disabled
-in this workspace. The Wolfram extension handles `.wl`, `.m`, `.wls` and `.wlt`.
-
-| Preset | Purpose |
-| --- | --- |
-| `dev` | Debug LibraryLink build and source tests; leaves documentation compilation and automatic archive creation off. |
-| `release` | Optimized build, official documentation compilation, paclet archive and installation test. |
-| `native-debug` | C++ algorithms and tests without the Wolfram SDK or kernel. |
-
-The presets use Unix Makefiles, matching the development host; Ninja is not
-required. Builds stay in `build/<preset>`. Prefix installs from these presets
-default to `build/<preset>/install`, without registering a paclet.
-
-- **Ctrl+Shift+B** runs **xPerm: Build active preset**. It configures CMake and
-  refreshes `compile_commands.json` before building.
-- **Tasks: Run Test Task** runs **xPerm: Test active preset**, building first.
-- **Tasks: Run Task → xPerm: Build paclet (release)** builds the native library,
-  compiles the edited documentation with `PacletBuild`, and creates the archive.
-- For C++ debugging, select an executable in CMake Tools (for example,
-  `canonicalizer_tests`), keep the `dev` or `native-debug` preset selected,
-  and press **F5** with **xPerm: Debug selected CMake executable (GDB)**.
-  This launch configuration uses GDB on the Linux development host.
-
-All configure presets enable CMake's compilation database. CMake Tools copies
-the selected database to the project root; the supplied configure task also
-copies it explicitly. This gives [clangd](https://clangd.llvm.org/installation#project-setup)
-the actual compiler flags, C++ include paths and LibraryLink SDK headers, with
-no duplicated include-path settings. After switching presets, configure again
-to refresh the database. Generated databases, builds and clangd caches are
-ignored by Git.
-
-The same development setup works from a terminal:
-
-```sh
-cmake --preset dev
-cmake -E copy_if_different build/dev/compile_commands.json compile_commands.json
-cmake --build --preset dev --parallel
-ctest --preset dev
-```
-
-For personal compiler or Wolfram paths, add an ignored `CMakeUserPresets.json`
-with a configure preset inheriting `dev` (and matching build/test presets).
-Override `WOLFRAM_INSTALL_DIR`, `WOLFRAM_KERNEL_EXECUTABLE` or
-`CMAKE_CXX_COMPILER` there. Keep paths specific to your machine out of the
-shared settings. The existing optional xTensor checks can be enabled with
-`XPERM_TEST_XTENSOR=ON` in that preset.
-
-Edit Wolfram code in VS Code. Open the authoring notebooks under
-`Documentation/English` in the Wolfram front end and edit them directly with
-DocumentationTools; there is no regeneration step.
-
 ## Install and use
 
 In a fresh Wolfram session, install the generated `.paclet` archive by absolute
