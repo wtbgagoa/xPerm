@@ -1,6 +1,6 @@
 # xPerm 2.0.4 — a LibraryLink paclet
 
-This project packages José M. Martín-García's xPerm permutation-group library as
+This project packages José M. Martín-García's [xPerm xAct package](https://www.xact.es/xPerm/index.html) as
 a Wolfram Language paclet. It keeps the `` xAct`xPerm` `` context and replaces the
 external WSTP executable with the C++ Butler–Portugal and Niehoff canonicalizers
 from [xpermLibraryLink](https://github.com/wtbgagoa/xpermLibraryLink), pinned to
