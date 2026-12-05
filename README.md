@@ -9,8 +9,8 @@ commit `581155bed4a738f7108e55e00ac25c2be431f70e`.
 The project includes 83 reference pages generated from symbol usage messages,
 a guide, and a tutorial adapted from `xPermDoc.nb`. DocumentationTools authoring
 sources in `Documentation/` are compiled by Wolfram's `PacletBuild`, including
-Documentation Center navigation and search indexes. Original source notebooks,
-copyright notices, and native source provenance are retained. This is a local
+Documentation Center navigation and search indexes. Original copyright notices
+and native source provenance are retained. This is a local
 modernization, not an official xAct release.
 
 ## Build
@@ -291,9 +291,8 @@ The tutorial follows a single sequential Wolfram session. Evaluate the initial
 Shift+Enter. Setup cells introduce variables and group data shared by subsequent
 computations, following the pattern of `xPermDoc.nb`. No kernel restart is needed
 between chapters. When returning to an earlier section, reevaluate it from its first setup
-cell before continuing. The historical large exhaustive searches are explained
-alongside bounded runnable comparisons; the complete original notebook remains
-in `SourceNotebooks`.
+cell before continuing. The tutorial explains the historical exhaustive searches
+and includes smaller comparisons that readers can run.
 
 Original xPerm Wolfram code and tutorial: José M. Martín-García. LibraryLink
 and C++ modernization: Thomas Bäckdahl and Alfonso García-Parrado, with the

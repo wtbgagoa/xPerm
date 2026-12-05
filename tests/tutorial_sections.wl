@@ -30,12 +30,6 @@ tutorialPath =
 			"xPermTutorial.nb"}]
 	];
 
-(* Metadata contains only IDs and predicates; all executable material comes
-   from the actual source or compiled notebook, never a parallel code copy. *)
-
-examples = Get[FileNameJoin[{projectRoot, "tests", "tutorial_expectations.wl"
-	}]];
-
 tutorialNotebook = Get[tutorialPath];
 
 (* Navigation UI may contain a hidden temporary Notebook for Copy Web URL.
@@ -50,31 +44,38 @@ displayedCells[Cell[CellGroupData[cells_List, _], ___]] :=
 displayedCells[cell_Cell] :=
 	{cell};
 
-allInputCells = Cases[displayedCells[tutorialNotebook], Cell[_BoxData,
-	 "Input" | "ExampleInitialization", ___], {1}];
+pageCells = displayedCells[tutorialNotebook];
+
+inputQ[cell_] := MatchQ[cell, Cell[_BoxData, "Input" | "ExampleInitialization", ___]];
+outputQ[cell_] := MatchQ[cell, Cell[_BoxData, "Output", ___]];
+allInputCells = Select[pageCells, inputQ];
 
 cellTags[cell_] :=
 	Flatten[Cases[Drop[List @@ cell, 2], HoldPattern[CellTags -> tags_] 
 		:> {tags}]];
 
-kind[cell_] :=
-	Which[
-		MemberQ[cellTags[cell], "xPermTutorialInitialization"],
-			"initialization"
-		,
-		MemberQ[cellTags[cell], "xPermTutorialSetup"],
-			"setup"
-		,
-		MemberQ[cellTags[cell], "xPermTutorialExample"],
-			"example"
-		,
-		True,
-			"unclassified"
-	];
+exampleID[cell_] := Replace[cellTags[cell], {
+    {"xPermTutorialInitialization"} -> "initialization",
+    {"xPermTutorialExample", id_String} :> id,
+    _ -> Missing["InvalidTags"]
+}];
 
-exampleCells = Select[allInputCells, kind[#] === "example"&];
+ids = exampleID /@ allInputCells;
+(* Keep the sequence explicit so missing cells in either notebook are detected. *)
+numberedIDs[numbers_] := ("example-" <> ToString[#] &) /@ numbers;
+expectedIDs = Join[{"initialization", "environment"}, numberedIDs[Range[3, 77]],
+    {"right-order", "right-count", "right-enumerate", "right-answer", "right-membership",
+     "right-partial", "right-partial-check", "right-other-base", "slots-labels", "dummy-orders",
+     "antisymmetric-metric-order", "dummy-orbit", "dummy-orbit-check", "twelve-label-only",
+     "twelve-config", "twelve-slot-group", "twelve-free", "twelve-mixed", "twelve-idempotence",
+     "contraction-rename", "contraction-zero", "metric-signs", "repeated-zero",
+     "label-partition", "multiple-pools"}, numberedIDs[Range[103, 123]]];
 
-ids = Lookup[examples, "ID"];
+(* A result belongs to the immediately preceding input in document order.
+   Inputs with suppressed results have no following Output cell. *)
+outputs = Association[Cases[Partition[pageCells, 2, 1],
+    {input_?inputQ, output_?outputQ} :> (exampleID[input] -> output[[1]])]];
+setupIDs = numberedIDs[{3, 14, 27, 48, 54, 59, 64, 71, 74, 76, 103, 105, 108, 115, 120, 122}];
 
 failures = {}; checks = 0; evaluations = 0; setupEvaluations = 0; exampleEvaluations = 0;
 
@@ -89,22 +90,9 @@ assert[value_, label_] :=
 		]
 	);
 
-assert[Length[exampleCells] === Length[examples], "all mathematical examples are covered"
-	];
-
-assert[Map[DeleteCases[cellTags[#], "xPermTutorialExample"]&, exampleCells
-	] === List /@ ids, "example tags and order match mathematical expectations"
-	];
-
-assert[Count[kind /@ allInputCells, "initialization"] === 1 && kind[First[
-	allInputCells]] === "initialization", "one package initialization is the first executable cell"
-	];
-
-assert[FreeQ[kind /@ allInputCells, "unclassified"], "every displayed executable cell is classified"
-	];
-
-assert[Count[kind /@ allInputCells, "setup"] > 0, "setup and result cells expose the sequential workflow"
-	];
+assert[ids === expectedIDs, "all tutorial inputs and their tags appear in order"];
+assert[Keys[outputs] === Select[ids, # =!= "initialization" && !MemberQ[setupIDs, #] &],
+    "every result example has a displayed output"];
 
 assert[!MemberQ[$Packages, "xAct`xPerm`"], "fresh kernel has not preloaded xPerm"
 	];
@@ -167,8 +155,18 @@ hasDefinition[HoldComplete[symbol_Symbol]] :=
 	OwnValues[symbol] =!= {} || DownValues[symbol] =!= {} || SubValues[symbol
 		] =!= {};
 
+(* In a notebook a newline between two complete rows starts a new input
+   expression. The kernel alone can read it as implicit multiplication.
+   Separate rows after complete statements ending in semicolons. *)
+sessionBoxes[BoxData[RowBox[parts_List]]] :=
+    BoxData[RowBox[SequenceReplace[parts,
+        {statement : RowBox[{___, ";"}], "\n"} :> Sequence[statement, ";"]]]];
+sessionBoxes[boxes_] := boxes;
+
 Do[
-	cellKind = kind[cell];
+	currentID = exampleID[cell];
+	cellKind = Which[currentID === "initialization", "initialization",
+		MemberQ[setupIDs, currentID], "setup", True, "example"];
 	(* Parse each cell only when reached, as the front end does: Needs in the
 		
    first cell establishes package contexts for all later input. HoldComplete
@@ -176,7 +174,7 @@ Do[
    prevents evaluation during structural checks. *)
 	held =
 		Block[{$Context = "Global`", $ContextPath = notebookContextPath},
-			ToExpression[cell[[1]], StandardForm, HoldComplete]
+			ToExpression[sessionBoxes[cell[[1]]], StandardForm, HoldComplete]
 		];
 	assert[Head[held] === HoldComplete, "input boxes parse as a held expression"
 		];
@@ -196,8 +194,7 @@ Do[
 	];
 	If[cellKind === "example",
 		exampleEvaluations++;
-		exampleID = ids[[exampleEvaluations]];
-		Print["Evaluating ", exampleID];
+		Print["Evaluating ", currentID];
 		survivingSharedSymbols = Select[sharedSymbols, hasDefinition];
 		persistedReads += Length[Intersection[sharedSymbolsIn[held], survivingSharedSymbols
 			]];
@@ -232,24 +229,24 @@ Do[
 			assert[ExpandFileName[FindFile["xAct`xPerm`"]] === FileNameJoin[{pacletRoot,
 				 "Kernel", "init.m"}], "initialization loads the staged paclet"];
 			optionsBefore = Options /@ optionSymbols;
-			predicates =
-				Block[{$Context = "Global`", $ContextPath = notebookContextPath},
-					
-					ToExpression[#["Test"], InputForm]& /@ examples
-				]
+			predicates = Get[FileNameJoin[{projectRoot, "tests", "tutorial_expectations.wl"}]];
+			assert[SubsetQ[Keys[outputs], Keys[predicates]], "all special result predicates name a displayed output"]
 		,
 		"setup",
 			setupEvaluations++;
+			assert[value === Null, "suppressed setup result / " <> currentID];
 			sharedSymbols = Union[sharedSymbols, Select[sharedSymbolsIn[held],
 				 hasDefinition]]
 		,
 		"example",
 			If[value =!= $Failed && value =!= $Aborted,
-				assert[TrueQ[predicates[[exampleEvaluations]][value]], "mathematics "
-					 <> exampleID];
-				If[MemberQ[failures, "mathematics " <> exampleID],
-					Print["ACTUAL ", exampleID, ": ", InputForm[value]]
-				]
+				matches = If[KeyExistsQ[predicates, currentID],
+					predicates[currentID][value],
+					Block[{$Context = "Global`", $ContextPath = notebookContextPath},
+						expected = ToExpression[outputs[currentID], StandardForm];
+						SameQ[value, expected]]];
+				assert[matches, "mathematics " <> currentID];
+				If[!TrueQ[matches], Print["ACTUAL ", currentID, ": ", InputForm[value]]]
 			]
 	];
 	assert[Options /@ optionSymbols === optionsBefore, "package options unchanged / "
@@ -262,7 +259,7 @@ assert[needsCount === 1 && initializationEvaluations === 1, "exactly one package
 	];
 
 assert[evaluations === Length[allInputCells] && exampleEvaluations ===
-	 Length[examples], "all displayed inputs and mathematical examples were evaluated once"
+	 Length[outputs], "all displayed inputs and mathematical examples were evaluated once"
 	];
 
 assert[persistedReads > 0 && AnyTrue[sharedSymbols, hasDefinition], "setup definitions persist and are used by later example cells"

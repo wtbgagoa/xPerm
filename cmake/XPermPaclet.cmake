@@ -77,18 +77,16 @@ if(BUILD_TESTING AND WOLFRAM_KERNEL_EXECUTABLE)
   if(XPERM_BUILD_PACLET)
     set(_test_paclet "${XPERM_PACLET_ROOT}")
   endif()
-  foreach(_verify IN ITEMS VerifyDocumentation VerifySourceProvenance)
-    if(EXISTS "${PROJECT_SOURCE_DIR}/tests/${_verify}.wl")
-      set(_verify_args)
-      if(_verify STREQUAL "VerifyDocumentation" AND XPERM_BUILD_PACLET)
-        list(APPEND _verify_args "${XPERM_PACLET_ROOT}")
-      endif()
-      add_test(NAME ${_verify}
-        COMMAND "${WOLFRAM_KERNEL_EXECUTABLE}" -noinit -noprompt -script
-          "${PROJECT_SOURCE_DIR}/tests/${_verify}.wl" ${_verify_args})
-      set_tests_properties(${_verify} PROPERTIES TIMEOUT 180)
+  if(EXISTS "${PROJECT_SOURCE_DIR}/tests/VerifyDocumentation.wl")
+    set(_verify_args)
+    if(XPERM_BUILD_PACLET)
+      list(APPEND _verify_args "${XPERM_PACLET_ROOT}")
     endif()
-  endforeach()
+    add_test(NAME VerifyDocumentation
+      COMMAND "${WOLFRAM_KERNEL_EXECUTABLE}" -noinit -noprompt -script
+        "${PROJECT_SOURCE_DIR}/tests/VerifyDocumentation.wl" ${_verify_args})
+    set_tests_properties(VerifyDocumentation PROPERTIES TIMEOUT 180)
+  endif()
   foreach(_wltest IN ITEMS double_coset_oracle kernel tensor_reduce)
     if(EXISTS "${PROJECT_SOURCE_DIR}/tests/${_wltest}.wl")
       add_test(NAME ${_wltest}

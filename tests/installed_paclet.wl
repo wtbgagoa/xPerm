@@ -93,6 +93,10 @@ searchIndex = DirectoryName[Last[Sort[indexMetadata]]];
 
 Needs["DocumentationSearch`"];
 
+tutorial = Get[FileNameJoin[{location, "Documentation", "English", "Tutorials", "xPermTutorial.nb"}]];
+tutorialTitles = Cases[tutorial, Cell[title_String, "Title", ___] :> title, Infinity];
+assert[MatchQ[tutorialTitles, {_String}], "installed tutorial has one searchable title"];
+
 Do[
 	searchResult = DocumentationSearch`SearchDocumentation[{searchIndex},
 		 {}, query[[1]], "MetaData" -> {"Title", "URI", "Context"}, "Limit" ->
@@ -102,7 +106,7 @@ Do[
 		 <> query[[2]]]
 	,
 	{query, {{"CanonicalPerm", "xPerm/ref/CanonicalPerm"}, {"ExactTitle:\"xPerm\"",
-		 "xPerm/guide/xPerm"}, {"ExactTitle:\"Permutation Groups and Index Canonicalization\"",
+		 "xPerm/guide/xPerm"}, {"ExactTitle:" <> ToString[First[tutorialTitles], InputForm],
 		 "xPerm/tutorial/xPermTutorial"}}}
 ];
 
@@ -122,10 +126,6 @@ assert[FileExistsQ[FileNameJoin[{location, "Native", "upstream", "src",
 	 "NiehoffCanonicalizer.cpp"}]] && FileExistsQ[FileNameJoin[{location,
 	 "CMakeLists.txt"}]], "corresponding native source and build files included"
 	];
-
-Do[assert[FileExistsQ[FileNameJoin[{location, "SourceNotebooks", file
-	}]], "original corresponding source and attribution retained: " <> file
-	], {file, {"xPerm.nb", "xPermDoc.nb", "xPerm-original.m"}}];
 
 assert[FileExistsQ[FileNameJoin[{location, "Native", "upstream", "LICENSE"
 	}]], "native upstream license is retained"];

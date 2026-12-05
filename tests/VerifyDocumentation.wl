@@ -101,11 +101,14 @@ pages = Join[pages, {<|"Relative" -> FileNameJoin[{"Guides", "xPerm.nb"
 	 "Context" -> "xAct`xPerm`", "Entity" -> "Tutorial", "Style" -> "TechNotePageStylesExt.nb"
 	|>}];
 
-expectedFiles = Sort[FileNameJoin[{authoring, #["Relative"]}]& /@ pages
-	];
+checkPageInventory[files_, directory_, kind_] := Module[{expected, actual},
+	expected = Lookup[pages, "Relative"];
+	actual = FileNameDrop[#, FileNameDepth[directory]] & /@ files;
+	Scan[(check[False, kind <> " is missing " <> #]) &, Complement[expected, actual]];
+	Scan[(check[False, kind <> " has an unexpected page: " <> #]) &, Complement[actual, expected]]
+];
 
-check[sourceFiles === expectedFiles, "Authoring reference files do not match the runtime public API"
-	];
+checkPageInventory[sourceFiles, authoring, "Authoring documentation"];
 
 Do[
 	file = FileNameJoin[{authoring, entry["Relative"]}];
@@ -214,9 +217,7 @@ If[stageRoot =!= None,
 	compiled = FileNameJoin[{stageRoot, "Documentation", "English"}];
 	compiledFiles = Sort[FileNames["*.nb", compiled, Infinity]];
 	compiledNotebooks = AssociationMap[readNotebook, compiledFiles];
-	check[compiledFiles === Sort[FileNameJoin[{compiled, #["Relative"]}]&
-		 /@ pages], "Compiled documentation does not match the expected runtime API, guide and tutorial pages"
-		];
+	checkPageInventory[compiledFiles, compiled, "Compiled documentation"];
 	check[AllTrue[Values[compiledNotebooks], MatchQ[#, _Notebook]&], "A compiled notebook did not parse"
 		];
 	Do[

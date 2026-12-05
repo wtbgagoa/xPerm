@@ -4,9 +4,8 @@ The original Wolfram Language xPerm package and accompanying documentation
 are by **Jose M. Martin-Garcia**. The supplied package source carries
 “Copyright (C) 2003-2026 Jose M. Martin-Garcia” and is licensed under GNU GPL
 version 2 or, at the recipient's option, any later version. Its original notices
-remain in `Kernel/xPerm.wl` and the supplied notebooks under `SourceNotebooks`.
-The tutorial is adapted from the supplied `xPermDoc.nb`; its original authorship
-and historical content are retained.
+remain in `Kernel/xPerm.wl`. The tutorial in `Documentation/English/Tutorials`
+is adapted from José M. Martín-García's `xPermDoc.nb`.
 
 The private argument-count diagnostic helper is adapted from xCore 0.6.10,
 copyright (C) 2007-2026 Jose M. Martin-Garcia, GPL-2.0-or-later. Its attribution

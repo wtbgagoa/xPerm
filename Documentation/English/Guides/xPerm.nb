@@ -319,11 +319,7 @@ of the LibraryLink transport option for CanonicalPerm, SchreierSims, Orbit and S
          CellID -> 859940473], Cell[TextData[{Cell[BoxData[ButtonBox["$Version", BaseStyle -> "Link", 
               ButtonData -> "paclet:xPerm/ref/$Version"]], "InlineGuideFunction"], " — ", 
            "$Version gives the xPerm package version and release date as {version, {year, month, day}}."}], 
-         "GuideText", CellID -> 259049961], 
-        Cell[TextData[{Cell[BoxData[ButtonBox["Disclaimer", BaseStyle -> "Link", ButtonData -> 
-               "paclet:xPerm/ref/Disclaimer"]], "InlineGuideFunction"], " — ", "Disclaimer[] prints the \
-warranty disclaimer of the GNU General Public License under which xPerm is distributed."}], "GuideText", 
-         CellID -> 74627385]}, Open]]}, Open]], 
+         "GuideText", CellID -> 259049961]}, Open]]}, Open]],
   Cell[CellGroupData[{Cell["Tech Notes", "GuideTutorialsSection", CellID -> 1858519396], 
      Cell[TextData[{ButtonBox["Permutation groups and index canonicalization", BaseStyle -> "Link", 
          ButtonData -> "paclet:xPerm/tutorial/xPermTutorial"]}], "GuideTutorial", CellID -> 856588705]}, 

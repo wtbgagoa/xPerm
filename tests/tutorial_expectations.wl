@@ -1,41 +1,28 @@
-(* Mathematical checks for the 35 tagged examples in the editable tutorial.
-   This is test metadata only: notebook inputs and prose have one source of
-   truth, Documentation/English/Tutorials/xPermTutorial.nb.
-   Tutorial adapted from xPermDoc.nb by Jose M. Martin-Garcia. *)
-
-{<|"ID" -> "methods", "Test" -> "Function[result, result === ConstantArray[xAct`xPerm`Images[{1,2}],3]]"
-	|>, <|"ID" -> "representations", "Test" -> "Function[result, result[[1]] === xAct`xPerm`Images[{4,2,1,3,6,5}] && xAct`xPerm`PermEqual[result[[4]], xAct`xPerm`Perm[{3,2,4,1,6,5}]]]"
-	|>, <|"ID" -> "signed-notation", "Test" -> "Function[result, result === {-xAct`xPerm`Images[{4,2,1,3,6,5}], xAct`xPerm`Cycles}]"
-	|>, <|"ID" -> "validation", "Test" -> "Function[result, result === {False,True,False,False,False,True}]"
-	|>, <|"ID" -> "degree-length", "Test" -> "Function[result, result === {{5,6,78,0,0},{2,5,{xAct`xPerm`Perm,5}}}]"
-	|>, <|"ID" -> "products", "Test" -> "Function[result, result[[1]] =!= result[[2]] && Take[result,-2] === {True,True}]"
-	|>, <|"ID" -> "inverse-powers", "Test" -> "Function[result, result[[2]] && result[[5]] && xAct`xPerm`PermEqual[result[[6]],xAct`xPerm`ID]]"
-	|>, <|"ID" -> "ordering", "Test" -> "Function[result, result[[2;;]] === {True,True,False}]"
-	|>, <|"ID" -> "points-lists", "Test" -> "Function[result, result[[1]] === 5 && result[[2]] === {1,4,2} && Take[result,-2] === {True,True}]"
-	|>, <|"ID" -> "identity-random", "Test" -> "Function[result, And@@(xAct`xPerm`PermQ /@ Flatten[{result}]) /. False -> False]"
-	|>, <|"ID" -> "dimino", "Test" -> "Function[result, Take[result,2] === {24,720} && result[[3]] > result[[4]] > 0]"
-	|>, <|"ID" -> "left-right", "Test" -> "Function[result, Length /@ Take[result,3] === {5,5,5}]"
-	|>, <|"ID" -> "s5-double-cosets", "Test" -> "Function[result, result === {20,15,{24,24,24,48},True}]"
-	|>, <|"ID" -> "orbit-partition", "Test" -> "Function[result, result === {{1,2,4},{{3},{5,6},{1,2,4}},{{3},{7},{8},{5,6},{1,2,4}}}]"
-	|>, <|"ID" -> "schreier-vector", "Test" -> "Function[result, Last[result] === 1]"
-	|>, <|"ID" -> "fixed-points", "Test" -> "Function[result, result === {{2,4,7},{2,4,7,8,9,10},1,2}]"
-	|>, <|"ID" -> "sgs-base", "Test" -> "Function[result, SameQ@@result[[1]] && Last[result] === {9,10}]"
-	|>, <|"ID" -> "sgs-membership-word", "Test" -> "Function[result, result === {True,False,True,True}]"
-	|>, <|"ID" -> "centralizer-search", "Test" -> "Function[result, Last[result] === 8]"
-	|>, <|"ID" -> "named-symmetries", "Test" -> "Function[result, Last[result] === 8 && And@@(MatchQ[#,_xAct`xPerm`StrongGenSet]& /@ Take[result,3]) ]"
-	|>, <|"ID" -> "pair-symmetries", "Test" -> "Function[result, And@@(MatchQ[#,_xAct`xPerm`StrongGenSet]& /@ result)]"
-	|>, <|"ID" -> "rubik-order", "Test" -> "Function[result, First[result] === 43252003274489856000 && Last[result] === {False,False,True,True,False,False}]"
-	|>, <|"ID" -> "rubik-superflip", "Test" -> "Function[result, First[result] === True && Length[Last[result]] === 6 && BooleanQ /@ Last[result] === ConstantArray[True,6]]"
-	|>, <|"ID" -> "alternating-orders", "Test" -> "Function[result, result[[All,3]] === {True,True}]"
-	|>, <|"ID" -> "mathieu24", "Test" -> "Function[result, result === {{24,24},244823040}]"
-	|>, <|"ID" -> "suzuki8", "Test" -> "Function[result, result === {{65,65},29120}]"
-	|>, <|"ID" -> "right-representative", "Test" -> "Function[result, Take[result,2] === {8,90} && Last[result] === True]"
-	|>, <|"ID" -> "right-priority", "Test" -> "Function[result, Length[result[[1]]] === 3 && Length[result[[2]]] === 3 && VectorQ[Last[result],IntegerQ]]"
-	|>, <|"ID" -> "dummy-groups", "Test" -> "Function[result, result === {120,3840}]"
-	|>, <|"ID" -> "double-coset-brute", "Test" -> "Function[result, First[result] === 8 && Last[result] === True]"
-	|>, <|"ID" -> "double-original", "Test" -> "Function[result, xAct`xPerm`PermQ[result]]"
-	|>, <|"ID" -> "canonical-free-original", "Test" -> "Function[result, Length[result] === 3 && And@@(xAct`xPerm`PermQ /@ result)]"
-	|>, <|"ID" -> "canonical-dummy-original", "Test" -> "Function[result, Length[result] === 2 && And@@(TrueQ[#===0] || xAct`xPerm`PermQ[#]& /@ result)]"
-	|>, <|"ID" -> "canonical-bounded-comparison", "Test" -> "Function[result, result === {0,0,0} || And@@(xAct`xPerm`PermQ /@ result)]"
-	|>, <|"ID" -> "canonical-zero-repeated", "Test" -> "Function[result, First[result] === 0 && xAct`xPerm`PermQ[Last[result]]]"
-	|>}
+(* Most results are specified by the Output cell printed in the tutorial.
+   These exceptions have host-dependent values or admit several valid bases
+   or generators, or contain display wrappers. The runner evaluates these predicates after loading xPerm. *)
+<|
+  "environment" -> Function[result, result === {System`$Version, $SystemID, True}],
+  "example-49" -> Function[result,
+    VectorQ[First[result], IntegerQ] && DuplicateFreeQ[First[result]] &&
+    AllTrue[First[result], 1 <= # <= 21 &] && Last[result] > 0],
+  "example-53" -> Function[result,
+    VectorQ[First[result], IntegerQ] && Last[result] === True],
+  "example-66" -> Function[result,
+    MatchQ[result, {_Real, _Real, _Integer?Positive, _Integer?Positive}] &&
+    Take[result, 2] == N[{43252003274489856000, 48!}]],
+  "example-67" -> Function[result,
+    VectorQ[First[result], IntegerQ] && Times @@ First[result] === 43252003274489856000 &&
+    Last[result] === True],
+  "right-other-base" -> Function[result,
+    AllTrue[Take[result, 2], VectorQ[#, IntegerQ] &] &&
+    MemberQ[List @@ xAct`xPerm`TranslatePerm[Global`rightCoset, {xAct`xPerm`Images, 6}],
+      xAct`xPerm`TranslatePerm[First[Last[result]], {xAct`xPerm`Images, 6}]]],
+  "slots-labels" -> Function[result,
+    MatchQ[result, Grid[{{1, 2, 3, 4}, {"c", "d", "b", "a"}}, ___]]],
+  "example-119" -> Function[result,
+    result === {$SystemID, True, Options[xAct`xPerm`CanonicalPerm]}],
+  "example-123" -> Function[result,
+    MatchQ[result, {_Real?NonNegative, _List}] &&
+    Last[result] === ConstantArray[xAct`xPerm`Images[{1, 2, 3}], 3]]
+|>

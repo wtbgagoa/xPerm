@@ -1,6 +1,7 @@
 # Validation of xPerm 2.0.4
 
-Validation date: 2026-11-05. Host: Linux x86-64, GNU C++ 16.2.1, Wolfram
+Initial validation: 2026-11-05. Documentation rechecked: 2026-12-05.
+Host: Linux x86-64, GNU C++ 16.2.1, Wolfram
 Language 15.0.1 and PacletTools 14.0.1.0. Native source remains pinned to
 `581155bed4a738f7108e55e00ac25c2be431f70e` of xpermLibraryLink.
 
@@ -31,26 +32,20 @@ Verified results:
 - The documentation test checks coverage directly against the runtime API:
   **80 public xPerm symbols and three System extensions**. It verifies the
   official authoring styles and metadata, compiled-page metadata, and all
-  **85 internal paclet links**. All **180 displayed input/initialization cells**
+  **85 internal paclet links**. All **249 displayed input/initialization cells**
   parse in both source and compiled notebooks.
-- The tutorial follows one sequential session: **one package-loading cell,
-  26 setup cells and 35 mathematical result cells**. All 62 actual notebook
-  inputs execute once in document order in a fresh kernel. Definitions persist
-  across cells, with 55 reads of shared variables; no chapter reloads the
-  package or restarts the kernel. Mathematical predicates are unchanged, and
-  tests still check preserved package options and no WSTP links. Reverse-order
-  and global-isolation assertions were removed because they contradict this
-  intended teaching flow. The authoring session passes 421 checks; the
-  compiled session passes 423, including shared Input/Output contexts. The
-  verifier handles compiled multi-statement cells in their displayed order.
-  The test metadata contains only IDs and predicates.
+- The revised tutorial runs all **123 inputs** in one fresh kernel, in document
+  order. One input loads the package, 16 set up examples, and 106 produce results.
+  The verifier compares deterministic results with their displayed answers and
+  checks properties of results that can vary, such as a timing or a choice of
+  group generators. It also checks that definitions persist across cells,
+  package options are preserved, and the tutorial opens no WSTP links.
 - Installing the new archive in an isolated repository succeeds. Official
   documentation search retrieves the reference for CanonicalPerm, the guide,
   and the tutorial at the correct paclet URIs. The archive contains compiled
   pages and all three indexes.
 - The authoring notebooks retain official DocumentationTools styles and
-  visible attributions. Tutorial setup and result cells now share session data. The complete historical tutorial is retained in
-  `SourceNotebooks` alongside its original outputs and large stress examples.
+  visible attributions.
 
 ## Native and Wolfram integration
 
@@ -72,8 +67,8 @@ Verified results:
 - Passive CMake installation succeeds for the complete compiled paclet tree,
   archive, native libraries, headers and CMake package exports. It does not
   register anything in the user's normal paclet repository.
-- The archive includes original and native source, licenses, notices, CMake
-  files, tests and VS Code configuration through explicit Asset extensions.
+- The archive includes the Wolfram kernel code, native source, licenses,
+  notices, CMake files and tests.
   Build directories, compiler databases and editor caches are not packaged.
 
 The native and Wolfram canonicalization algorithms are unchanged from 2.0.3.
@@ -120,10 +115,7 @@ ToCanonical derivative-method default, as documented in the README.
 
 ## Provenance
 
-The **197 initialization cells** in the supplied `xPerm.nb` yield **593 held
-expressions**, exactly matching its companion package. The comparison does not
-evaluate those cells. Original notebooks remain byte-for-byte copies, with
-SHA-256 manifests for the supplied sources and selected upstream native files.
+The SHA-256 manifest in `Native/upstream` identifies the vendored native files.
 Authorship and license notices remain intact, including the attributed xCore
 and xTensor helpers.
 
@@ -135,12 +127,12 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-This full configuration runs **13 tests**. Archive installation uses an isolated
+This full configuration runs **12 tests**. Archive installation uses an isolated
 repository below the build directory. The optional xTensor test skips if the
 external package is absent.
 
 The VS Code `dev` preset builds the Debug library and staged input without
-running the documentation compiler. Its **11 tests** validate the source
+running the documentation compiler. Its **10 tests** validate the source
 notebooks and execute the sequential tutorial session. Clangd continues to use
 CMake's explicit C++17 compilation database. The previously checked GDB
 configuration is unchanged.
