@@ -55,6 +55,50 @@ swap = xAct`xPerm`Cycles[{1, 2}];
 
 group = xAct`xPerm`GenSet[swap];
 
+(* External clients call these private conversions directly, before translation to Images. *)
+
+Do[
+	With[{signed = pair[[1]], encoded = pair[[2]]},
+		assert[xAct`xPerm`Private`FromSign[signed, 3] === encoded,
+			"FromSign / " <> ToString[signed, InputForm]];
+		assert[xAct`xPerm`Private`ToSign[encoded, 3] === signed,
+			"ToSign / " <> ToString[encoded, InputForm]]
+	],
+	{pair, {
+		{xAct`xPerm`Perm[{3, 1, 2}], xAct`xPerm`Perm[{3, 1, 2, 4, 5}]},
+		{-xAct`xPerm`Perm[{3, 1, 2}], xAct`xPerm`Perm[{3, 1, 2, 5, 4}]},
+		{xAct`xPerm`Images[{2, 3, 1}], xAct`xPerm`Images[{2, 3, 1, 4, 5}]},
+		{-xAct`xPerm`Images[{2, 3, 1}], xAct`xPerm`Images[{2, 3, 1, 5, 4}]},
+		{xAct`xPerm`Rules[], xAct`xPerm`Rules[]},
+		{-xAct`xPerm`Rules[3 -> 1, 1 -> 3], xAct`xPerm`Rules[3 -> 1, 1 -> 3, 4 -> 5, 5 -> 4]},
+		{swap, swap},
+		{-swap, xAct`xPerm`Cycles[{1, 2}, {4, 5}]},
+		{xAct`xPerm`GenSet[swap, -xAct`xPerm`Cycles[]],
+			xAct`xPerm`GenSet[swap, xAct`xPerm`Cycles[{4, 5}]]},
+		{xAct`xPerm`StrongGenSet[{1}, group], xAct`xPerm`StrongGenSet[{1}, group]},
+		{xAct`xPerm`StrongGenSet[{1}, xAct`xPerm`GenSet[-swap]],
+			xAct`xPerm`StrongGenSet[{1, 4}, xAct`xPerm`GenSet[xAct`xPerm`Cycles[{1, 2}, {4, 5}]]]}
+	}}
+];
+
+assert[xAct`xPerm`Private`ToSign[xAct`xPerm`StrongGenSet[{5, 1, 4, 6}, group], 3] ===
+	xAct`xPerm`StrongGenSet[{1, 6}, group], "ToSign removes only the two sign points"];
+
+assert[xAct`xPerm`Private`ToSign[xAct`xPerm`Cycles[{5, 4}, {1, 2}], 3] === -swap,
+	"ToSign recognizes the sign cycle in either order"];
+
+(* Native results must have the requested degree before the sign is decoded. *)
+
+Internal`InheritedBlock[{xAct`xPerm`Private`NativeCall},
+	xAct`xPerm`Private`NativeCall["LL_canonical_perm", ___] := {1, 2, 3};
+	xAct`xPerm`Private`NativeCall["LL_schreier_sims", ___] := {3, 0, 1, 1, 2, 3};
+	assert[xAct`xPerm`Private`MLCanonicalPerm[Range[4], 4, 0] === $Failed,
+		"MLCanonicalPerm rejects a short image list"];
+	assert[Quiet[xAct`xPerm`SchreierSims[{}, group, 2, xAct`xPerm`MathLink -> True],
+		xAct`xPerm`LoadxPermLibrary::format] === $Failed,
+		"SchreierSims rejects a generator set with the wrong degree"]
+];
+
 Do[
 	assert[img[canonical[method, swap, 2, group, {1, 2}, {}], 2] === xAct`xPerm`Images[
 		{1, 2}], "symmetric free / " <> method];

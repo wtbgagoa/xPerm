@@ -163,15 +163,15 @@ NativeCall[name_String, args___] :=
 		]
 	];
 
-DecodeStrongGenSet[encoded_List] :=
+DecodeStrongGenSet[encoded_List, expectedDegree_:Automatic] :=
 	Module[{degree, baseLength, count, base, generators},
 		If[Length[encoded] < 3,
 			Message[LoadxPermLibrary::format, "StrongGenSet"];
 			Return[$Failed]
 		];
 		{degree, baseLength, count} = Take[encoded, 3];
-		If[degree <= 0 || baseLength < 0 || count < 0 || Length[encoded] =!=
-			 3 + baseLength + degree count,
+		If[degree <= 0 || (expectedDegree =!= Automatic && degree =!= expectedDegree) ||
+			baseLength < 0 || count < 0 || Length[encoded] =!= 3 + baseLength + degree count,
 			Message[LoadxPermLibrary::format, "StrongGenSet"];
 			Return[$Failed]
 		];
@@ -181,7 +181,7 @@ DecodeStrongGenSet[encoded_List] :=
 			])]
 	];
 
-DecodeStrongGenSet[$Failed] :=
+DecodeStrongGenSet[$Failed, _:Automatic] :=
 	$Failed;
 
 DecodeStabilizerChain[encoded_List] :=
@@ -207,41 +207,54 @@ DecodeStabilizerChain[encoded_List] :=
 DecodeStabilizerChain[$Failed] :=
 	$Failed;
 
-(* The last two points encode the sign and never mix with physical slots. *)
+(* Existing xAct clients call these private helpers in any xPerm notation.
+   The sign is negative exactly when the two extra points are exchanged. *)
 
-ToSign[Images[list_List], len_Integer] :=
-	If[Length[list] === len + 2,
-		If[list[[len + 1]] === len + 1,
-				1
-				,
-				-1
-			] Images[Take[list, len]]
-		,
-		$Failed
-	];
+FromSign[s_. * Perm[list_], len_] :=
+	Perm[Join[list, len + If[s > 0, {1, 2}, {2, 1}]]];
+
+FromSign[s_. * Rules[rules___], len_] :=
+	Rules @@ If[s < 0, {rules, len + 1 -> len + 2, len + 2 -> len + 1}, {rules}];
+
+FromSign[s_. * Cycles[cycs___], len_] :=
+	Cycles @@ If[s < 0, {cycs, len + {1, 2}}, {cycs}];
+
+FromSign[s_. * Images[list_], len_] :=
+	Images[Join[list, len + If[s > 0, {1, 2}, {2, 1}]]];
+
+FromSign[GS_GenSet, len_] :=
+	FromSign[#, len]& /@ GS;
+
+FromSign[StrongGenSet[base_, GS_], len_] :=
+	StrongGenSet[If[FreeQ[GS, -1], base, Append[base, len + 1]], FromSign[GS, len]];
+
+encodedSign[perm_, len_] :=
+	If[OnPoints[len + 1, perm] === len + 1, 1, -1];
+
+(* Avoid scanning the full image list on the LibraryLink path. *)
+encodedSign[Images[list_List], len_Integer] /; Length[list] === len + 2 :=
+	If[list[[len + 1]] === len + 1, 1, -1];
+
+ToSign[perm : Perm[list_], len_] :=
+	encodedSign[perm, len] Perm[Drop[list, -2]];
+
+ToSign[perm_Rules, len_] :=
+	encodedSign[perm, len] DeleteCases[perm, _[___, len + 1, ___]];
+
+ToSign[perm_Cycles, len_] :=
+	encodedSign[perm, len] DeleteCases[perm, {___, len + 1, ___}];
+
+ToSign[perm : Images[list_], len_] :=
+	encodedSign[perm, len] Images[Drop[list, -2]];
 
 ToSign[GS_GenSet, len_] :=
 	ToSign[#, len]& /@ GS;
 
 ToSign[StrongGenSet[base_, GS_], len_] :=
-	StrongGenSet[Select[base, # <= len&], ToSign[GS, len]];
+	StrongGenSet[DeleteCases[base, (len + 1) | (len + 2)], ToSign[GS, len]];
 
 ToSign[$Failed, _] :=
 	$Failed;
-
-FromSign[s_. Images[list_List], len_Integer] :=
-	Images[
-		Join[
-			list
-			,
-			len +
-				If[s > 0,
-					{1, 2}
-					,
-					{2, 1}
-				]
-		]
-	];
 
 toimagelist[len_Integer][GS_GenSet] :=
 	Flatten[List @@ (toimagelist[len] /@ GS)];
@@ -313,8 +326,8 @@ DispatchSchreierSims[base_, GS_, len_, options_] :=
 	Module[{result},
 		Switch[NativeMode[OptionValue[SchreierSims, options, MathLink]],
 			True,
-				result = DecodeStrongGenSet[NativeCall["LL_schreier_sims", base, 
-					toimagelist[len][GS], len + 2]];
+				result = DecodeStrongGenSet[NativeCall["LL_schreier_sims", base,
+					toimagelist[len][GS], len + 2], len + 2];
 				If[result === $Failed,
 					$Failed
 					,
@@ -353,7 +366,7 @@ DispatchSetStabilizer[points_, sgs : StrongGenSet[base_, GS_], options_
 							]
 							,
 							toimagelist[len][GS]
-						]
+						], len + 2
 					];
 				If[result === $Failed,
 					$Failed
@@ -520,7 +533,7 @@ DispatchCanonicalPerm[perm_, len_, group_, frees_, sets_, options_] :=
 						toimagelist[len][actualGroup]
 						,
 						len + 2
-					]
+					], len + 2
 				];
 			If[encodedGroup === $Failed,
 				Return[$Failed]
@@ -581,7 +594,7 @@ DispatchCanonicalPerm[perm_, len_, group_, frees_, sets_, options_] :=
 MLCanonicalPerm[p_List, n_Integer, rest__] :=
 	With[{result = NativeCall["LL_canonical_perm", p, n, rest]},
 		Which[
-			result === $Failed,
+			result === $Failed || Length[result] =!= n,
 				$Failed
 			,
 			result === ConstantArray[0, n],
